@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña hermosa ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #ffecb3 100%);
+            height: 100vh; width: 100vw;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+        }
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #87CEEB; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000;
+            padding: 20px; text-align: center;
+        }
+        #start-btn {
+            padding: 20px 45px; font-size: 26px; background: #ff1744;
+            color: white; border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 23, 68, 0.4); animation: pulse 1.5s infinite;
+            margin-top: 20px;
+        }
+        @keyframes pulse { 0%, 100% {transform: scale(1);} 50% {transform: scale(1.05);} }
+        .viewport {
+            position: relative; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .flower-container {
+            position: absolute; bottom: 0; width: 400px; height: 600px;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: flex-end; z-index: 100;
+        }
+        .sunflower-head {
+            position: relative; width: 100%; height: 150px;
+            display: flex; justify-content: center; align-items: center;
+            margin-bottom: 300px;
+        }
+        .stem {
+            position: absolute; bottom: 0; width: 20px; height: 0;
+            background: linear-gradient(to right, #1b5e20, #43a047);
+            border-radius: 10px 10px 0 0; transition: height 2s ease;
+            z-index: 50;
+        }
+        .center {
+            position: absolute; width: 150px; height: 150px;
+            background: radial-gradient(#5D4037, #3E2723);
+            border-radius: 50%; border: 6px solid #271511;
+            transform: scale(0); z-index: 110; display: flex; 
+            justify-content: center; align-items: center;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .name { color: #FFEB3B; font-size: 18px; font-weight: bold; text-align: center; }
+        .petal {
+            position: absolute; width: 70px; height: 190px;
+            background: linear-gradient(to top, #FFA000, #FFD700);
+            border-radius: 50% / 80% 80% 20% 20%;
+            border: 1px solid #E65100; transform-origin: bottom center;
+            opacity: 0; bottom: 50%; 
+        }
+        @keyframes sprout { to { opacity: 1; transform: rotate(var(--angle)) translateY(-5px) scale(1); } }
+        .photo {
+            position: absolute; width: 180px; height: 230px;
+            background: white; padding: 8px 8px 35px 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            opacity: 0; z-index: 10; transform: scale(0);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        .photo img { width: 100%; height: 100%; object-fit: cover; }
+        .photo.show { opacity: 1; transform: scale(1) rotate(var(--r)); }
+
+        #p1 { top: 3%; left: 3%; --r: -12deg; }
+        #p2 { top: 4%; right: 4%; --r: 10deg; }
+        #p3 { bottom: 12%; left: 18%; --r: -8deg; }
+        #p4 { bottom: 8%; right: 3%; --r: 15deg; }
+        #p5 { top: 25%; left: 18%; --r: 6deg; }
+        #p6 { top: 22%; right: 18%; --r: -10deg; }
+        #p7 { bottom: 35%; left: 8%; --r: -15deg; } 
+        #p8 { bottom: 15%; right: 28%; --r: -5deg; }
+        #p10 { top: 30%; right: 4%; --r: 12deg; }
+        #p11 { top: 4%; left: 35%; --r: -4deg; }
+        #p12 { top: 6%; right: 32%; --r: 7deg; }
+
+        .dedication {
+            position: fixed; bottom: 30px; width: 100%; text-align: center;
+            font-size: 32px; color: #ff007f; font-weight: bold;
+            text-shadow: 2px 2px 10px white; z-index: 200; opacity: 0;
+            transition: opacity 1.5s;
+        }
+        .falling { position: absolute; top: -50px; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="overlay">
+        <h1 style="color: white; margin-bottom: 10px;">Para: La mujer más hermosa que existe ❤️</h1>
+        <h2 style="color: white; font-weight: normal; margin-bottom: 20px;">Espero nunca olvides lo mucho que te amo</h2>
+        <button id="start-btn" onclick="iniciar()">ABRIR REGALO 🌻</button>
+    </div>
+    <audio id="musica" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Warm-Memories-Emotional-Inspiring-Piano.mp3" type="audio/mpeg">
+    </audio>
+    <div class="viewport">
+        <div class="photo" id="p1"><img src="Foto1.jpg.jpg"></div>
+        <div class="photo" id="p2"><img src="Foto2.jpg.jpg"></div>
+        <div class="photo" id="p3"><img src="Foto3.jpg.jpg"></div>
+        <div class="photo" id="p4"><img src="Foto4.jpg.jpg"></div>
+        <div class="photo" id="p5"><img src="Foto5.jpg.jpg"></div>
+        <div class="photo" id="p6"><img src="Foto6.jpg.jpg"></div>
+        <div class="photo" id="p7"><img src="Foto7.jpg.jpg"></div>
+        <div class="photo" id="p8"><img src="Foto8.jpg.jpg"></div>
+        <div class="photo" id="p10"><img src="Foto9.jpg.jpg"></div>
+        <div class="photo" id="p11"><img src="Foto10.jpg.jpg"></div>
+        <div class="photo" id="p12"><img src="Foto11.jpg.jpg"></div>
+
+        <div class="flower-container">
+            <div class="stem" id="tallo"></div>
+            <div class="sunflower-head" id="cabeza">
+                <div class="center" id="centro"><div class="name">My Ashon ❤️</div></div>
+            </div>
+        </div>
+    </div>
+    <p id="texto" class="dedication">"Gracias amor por llegar a mi vida y llenarme de paz."</p>
+    <script>
+        function iniciar() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('musica').play();
+            document.getElementById('tallo').style.height = '350px'; 
+            setTimeout(() => {
+                for (let i = 0; i < 18; i++) {
+                    setTimeout(() => {
+                        const petal = document.createElement('div');
+                        petal.className = 'petal';
+                        petal.style.setProperty('--angle', `${i * 20}deg`);
+                        petal.style.animation = 'sprout 0.6s forwards';
+                        document.getElementById('cabeza').appendChild(petal);
+                        if (i === 17) {
+                            setTimeout(() => {
+                                document.getElementById('centro').style.transform = 'scale(1)';
+                                const ids = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12];
+                                ids.forEach((num, idx) => {
+                                    setTimeout(() => {
+                                        const el = document.getElementById('p'+num);
+                                        if(el) el.classList.add('show');
+                                    }, idx * 200);
+                                });
+                                setTimeout(() => document.getElementById('texto').style.opacity = '1', 3000);
+                            }, 500);
+                        }
+                    }, i * 60);
+                }
+            }, 1000);
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'falling';
+                el.innerHTML = Math.random() > 0.5 ? '🌻' : '❤️';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = '22px';
+                el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5000);
+            }, 350);
+        }
+    </script>
+</body>
+</html>
